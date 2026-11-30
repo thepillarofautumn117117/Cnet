@@ -1,0 +1,22 @@
+<section id="failureres" data-transition="fade">
+<p class="eyebrow">LINK FAILURE DURING A TRANSFER</p>
+<h2 class="title">Link failure: repaired in tens of milliseconds</h2>
+<div class="row" style="gap:64px">
+<div class="col grow in" style="gap:24px">
+<table class="tbl">
+<tr class="th"><th style="width:40%">Measure</th><th style="width:30%">Baseline</th><th style="width:30%">Load-aware</th></tr>
+<tr class="hi"><td>Controller: Port-Status → new rules</td><td>22 ms (TCP) · 30 ms (UDP)</td><td>21 ms (TCP) · 20 ms (UDP)</td></tr>
+<tr><td>UDP outage, end to end</td><td>56 ms · 0.28% lost</td><td>36 ms · 0.18% lost</td></tr>
+<tr><td>TCP throughput before → after</td><td>21.1 → 18.9 Mbps</td><td>21.0 → 18.4 Mbps</td></tr>
+<tr><td>TCP back to 80% of its speed</td><td>300 ms</td><td>333 ms</td></tr>
+</table>
+<p class="note">UDP outage = lost packets ÷ packet rate of a constant 10 Mbps stream.</p>
+</div>
+<div class="col in2" style="width:500px;gap:28px">
+<div class="card accent"><p class="bignum">20–30</p><p class="lead">ms from Port-Status to new rules, with either policy</p></div>
+<div class="card"><p class="body">TCP needs about 300 ms to regain full speed. That is TCP’s own congestion control after the loss, not the controller.</p></div>
+</div>
+</div>
+<div class="foot"><p class="ft">Mean of 3 runs per policy · results/summary.md</p><p class="pg"></p></div>
+<aside>During a running transfer we cut a link on its path, 10 seconds in. We measured three things. The controller’s own reaction time, from the Port-Status message to the last new rule sent, was 20 to 30 milliseconds under both policies. A constant 10 Mbps UDP stream lost 36 to 56 milliseconds of packets in total, about a quarter of one percent, and its throughput after the failure equalled its throughput before. TCP took around 300 milliseconds to get back to 80% of its speed, but that is TCP slowing down after a loss, not the network being broken. Detecting failures with Port-Status instead of waiting for LLDP to time out is what makes this fast.</aside>
+</section>

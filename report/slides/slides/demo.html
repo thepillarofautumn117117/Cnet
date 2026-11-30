@@ -1,0 +1,16 @@
+<section id="demo" class="tone2" data-transition="fade">
+<p class="eyebrow">DEVICE WINDOWS</p>
+<h2 class="title">Open any device, like in Packet Tracer</h2>
+<div class="row" style="gap:56px;justify-content:center">
+<div class="col in" style="gap:12px">
+<img class="shot" src="/_blob/2d803f0bad2b049426fdd7aaa2c226f5" alt="Library switch a1, Flow table tab: two TCP rules for h1 and srv_bulk written by the controller, plus the default IPv6 drop and ask-controller rules" style="width:769px;height:560px">
+<p class="cap">Switch a1: every flow rule was written by the controller.</p>
+</div>
+<div class="col in2" style="gap:12px">
+<img class="shot" src="/_blob/effe2869c0fd0b4070d838dfbd6ca8bb" alt="PC h3, Command Prompt: ping srv_web for 3 seconds, 0% packet loss, average 13 ms" style="width:513px;height:560px">
+<p class="cap">PC h3: ping from a Command Prompt.</p>
+</div>
+</div>
+<div class="foot"><p class="ft">Software-Defined Campus Network</p><p class="pg"></p></div>
+<aside>Clicking a device opens a window, just like in Packet Tracer. A switch shows its ports, its live flow table, the OpenFlow messages it exchanged, and a CLI. In this flow table every rule with priority 100 is a flow the controller installed, with its match, its output port and an idle timeout of 10 seconds; the two rules at the bottom are the defaults installed at connection. A PC has a Command Prompt; with the real lab running, ping and iperf3 typed here run on the Mininet host. For the live demo: start the controller, start the lab, ping srv_web from h3, start a bulk transfer from h1, then cut the a1–d1 link and watch the flow move.</aside>
+</section>

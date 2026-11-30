@@ -1,0 +1,10 @@
+<section id="results" class="statement" data-transition="fade">
+<p class="eyebrow">RESULTS ON REAL MININET</p>
+<h2>Load-aware routing puts the spare paths to work</h2>
+<div class="stats">
+<div class="stat in"><p class="num">+42%</p><p class="lbl">aggregate throughput for three bulk transfers (40.2 → 57.0 Mbps)</p></div>
+<div class="stat in2"><p class="num">6×</p><p class="lbl">faster ping while bulk transfers run (132 → 21 ms on average)</p></div>
+<div class="stat in3"><p class="num">20–30 ms</p><p class="lbl">from a link failure to new rules in every switch on the path</p></div>
+</div>
+<aside>The three headline numbers, all measured on real Mininet with Open vSwitch, as the mean of three runs per policy. First, with three bulk transfers at once, load-aware routing delivered 42% more total throughput than shortest-path routing. Second, a ping running at the same time was six times faster on average. Third, after we cut a link in the middle of a transfer, the controller had the new path installed 20 to 30 milliseconds after the switch reported the failure. The next three slides show where each number comes from.</aside>
+</section>

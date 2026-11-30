@@ -1,0 +1,30 @@
+<section id="policyres" data-transition="fade">
+<p class="eyebrow">THREE BULK FLOWS AND A PING</p>
+<h2 class="title">Load-aware gives each bulk flow its own uplink</h2>
+<div class="row" style="gap:64px">
+<div class="col grow" style="gap:32px">
+<div class="legend"><div class="key"><div class="sw base"></div><p class="kt">Baseline</p></div><div class="key"><div class="sw la"></div><p class="kt">Load-aware</p></div><div class="key"><p class="kt">Mbps per flow · uplink limit 20 Mbps</p></div></div>
+<div class="chart">
+<div class="brow"><p class="blabel">h1</p><div class="bars">
+<div class="bar"><div class="fill base gr" style="width:566px"></div><p class="val">14.9</p></div>
+<div class="bar"><div class="fill la gr" style="width:726px"></div><p class="val">19.1</p></div>
+</div></div>
+<div class="brow"><p class="blabel">h2</p><div class="bars">
+<div class="bar"><div class="fill base gr" style="width:243px"></div><p class="val">6.4</p></div>
+<div class="bar"><div class="fill la gr" style="width:718px"></div><p class="val">18.9</p></div>
+</div></div>
+<div class="brow"><p class="blabel">h3</p><div class="bars">
+<div class="bar"><div class="fill base gr" style="width:718px"></div><p class="val">18.9</p></div>
+<div class="bar"><div class="fill la gr" style="width:722px"></div><p class="val">19.0</p></div>
+</div></div>
+</div>
+<p class="note">Baseline sent h1 and h2 over the same a1–d1 uplink, so h2 got only 6.4 Mbps. Load-aware moved h2 to a1–d2.</p>
+</div>
+<div class="col in2" style="width:540px;gap:28px">
+<div class="card accent"><p class="bignum">57.0</p><p class="lead">Mbps in total, up from 40.2: <b>+42%</b></p></div>
+<div class="card"><p class="bignum">21 ms</p><p class="lead">average ping, down from 132 ms (p95: 223 → 91 ms)</p></div>
+</div>
+</div>
+<div class="foot"><p class="ft">Mean of 3 runs per policy · results/summary.md</p><p class="pg"></p></div>
+<aside>Three PCs start bulk iperf3 transfers to the bulk server at the same time, and h4 pings the web server. h1 and h2 are in the same building, a1. Shortest-path routing sends both over the same 20 Mbps uplink to d1, so they share it and h2 only gets 6.4 Mbps. Load-aware routing sees that link is busy and sends h2 over the other uplink to d2, so all three flows run at close to the 20 Mbps limit: 57 Mbps in total instead of 40. Because the ping no longer waits behind full queues, its average drops from 132 ms to 21 ms.</aside>
+</section>

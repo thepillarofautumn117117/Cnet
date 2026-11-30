@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demo",
+      "runtimeExecutable": "/home/izdeliye/CneT/.venv/bin/python",
+      "runtimeArgs": ["tests/demo_dashboard.py"],
+      "port": 8080
+    }
+  ]
+}

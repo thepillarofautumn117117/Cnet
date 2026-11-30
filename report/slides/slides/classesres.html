@@ -1,0 +1,21 @@
+<section id="classesres" data-transition="fade">
+<p class="eyebrow">INTERACTIVE VS BULK, SAME BUILDING</p>
+<h2 class="title">Ping stays fast beside a bulk transfer</h2>
+<div class="row" style="gap:64px">
+<div class="col grow" style="gap:32px">
+<p class="note">Average ping RTT in ms, mean of 3 runs</p>
+<div class="chart">
+<div class="brow"><p class="blabel wide" style="width:300px">Idle network (reference)</p><div class="bar"><div class="fill idle gr" style="width:43px"></div><p class="val">10.8 ms</p></div></div>
+<div class="brow"><p class="blabel wide" style="width:300px">Baseline: shared path</p><div class="bar"><div class="fill base gr" style="width:655px"></div><p class="val">163.7 ms</p></div></div>
+<div class="brow"><p class="blabel wide" style="width:300px">Load-aware: separate paths</p><div class="bar"><div class="fill la gr" style="width:42px"></div><p class="val">10.4 ms</p></div></div>
+</div>
+<p class="note">Baseline put bulk and ping on a1–d1–c1–dc. Load-aware sent bulk via a1–d2–c1–dc and ping via a1–d1–c2–dc.</p>
+</div>
+<div class="col in2" style="width:500px;gap:28px">
+<div class="card accent"><p class="bignum">19.1</p><p class="lead">Mbps of bulk throughput with both policies: bulk loses nothing</p></div>
+<div class="card"><p class="bignum">10.6 ms</p><p class="lead">p95 ping with load-aware, vs 225 ms with baseline</p></div>
+</div>
+</div>
+<div class="foot"><p class="ft">Mean of 3 runs per policy · results/summary.md</p><p class="pg"></p></div>
+<aside>Here h1 runs a bulk transfer while h2, in the same building, pings the web server. With shortest-path routing both flows take the same path, so every ping waits behind a full queue: 164 ms on average. With per-class routing, the bulk flow goes over the widest path and the ping over a path with no bulk traffic on it. The ping is then as fast as on an idle network, about 10 ms, and the bulk transfer still gets the full 19.1 Mbps. So separating the classes costs bulk traffic nothing.</aside>
+</section>

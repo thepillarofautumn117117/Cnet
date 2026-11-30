@@ -1,0 +1,15 @@
+<section id="policies" data-transition="fade">
+<p class="eyebrow">PATH POLICIES</p>
+<h2 class="title">Two routing policies, switchable while running</h2>
+<div class="cards">
+<div class="card base in"><h3>Baseline: fewest hops</h3><p class="body">Shortest path by hop count, ties broken by the lowest switch ID. It ignores load, so flows from one building pile onto the same uplink.</p></div>
+<div class="card la in2" style="flex:1.6"><h3>Load-aware: per traffic class</h3>
+<ul>
+<li><b>Interactive</b> (ping, SSH, DNS, web): the cheapest of 8 candidate paths, scored on delay, load, links above 80% and bulk flows already there.</li>
+<li><b>Bulk</b> (iperf3, FTP, rsync): the widest path, with the most bandwidth left per flow.</li>
+<li>Every 5 s, a bulk flow moves if another path is at least 1.3× wider.</li>
+</ul></div>
+</div>
+<div class="foot"><p class="ft">Software-Defined Campus Network</p><p class="pg"></p></div>
+<aside>The baseline is what a normal network does: fewest hops, with a fixed tie-break, and no idea of load. Our load-aware policy first classifies each flow by its port numbers. Interactive traffic wants low delay, so we score up to eight candidate paths on delay, link utilisation, a heavy penalty for links above 80%, and how many bulk flows already use each link, and take the cheapest. Bulk traffic wants bandwidth, so it takes the widest path: the one with the most capacity left per flow. Every five seconds a rebalancer moves a bulk flow if another path is clearly wider, with hold-down timers so flows do not flap. The policy can be switched from the dashboard or with POST /api/policy, without restarting anything.</aside>
+</section>

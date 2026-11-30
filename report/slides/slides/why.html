@@ -1,0 +1,12 @@
+<section id="why" data-transition="fade">
+<p class="eyebrow">THE PROBLEM</p>
+<h2 class="title">Classic routing leaves spare campus links idle</h2>
+<div class="cards">
+<div class="card in"><x-icon name="Link" class="ic"></x-icon><h3>One path for everything</h3><p class="body">Shortest-path routing sends all traffic over the same links, even when a parallel path sits empty.</p></div>
+<div class="card in2"><x-icon name="Clock" class="ic"></x-icon><h3>Bulk traffic slows the rest</h3><p class="body">A large transfer fills the queue, and a ping or a web page waits behind it.</p></div>
+<div class="card in3"><x-icon name="Warning" class="ic"></x-icon><h3>Failures take seconds</h3><p class="body">Spanning tree and routing protocols need seconds to find a new path after a link goes down.</p></div>
+</div>
+<div class="strip in4" style="margin-top:40px"><x-icon name="Code" class="ic"></x-icon><p class="body"><b>Our brief:</b> write our own SDN controller that discovers the campus, chooses paths, installs rules and recovers from failures, and show all of it live.</p></div>
+<div class="foot"><p class="ft">Software-Defined Campus Network</p><p class="pg"></p></div>
+<aside>A campus has redundant links: every building has two uplinks and there are two core switches. Normal shortest-path routing still sends everything down one path, so a big download can slow every ping in the same building, and when a link dies the network takes seconds to adapt. The assignment asks us to fix this with SDN: one central program, the controller, sees the whole network and decides every path. We had to write the routing logic ourselves rather than copy a tutorial controller.</aside>
+</section>

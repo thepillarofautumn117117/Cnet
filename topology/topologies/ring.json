@@ -1,0 +1,112 @@
+{
+ "name": "Ring",
+ "nodes": [
+  {
+   "id": "r1",
+   "type": "router",
+   "label": "R1",
+   "x": 500,
+   "y": 120,
+   "role": "core",
+   "dpid": 1
+  },
+  {
+   "id": "r2",
+   "type": "router",
+   "label": "R2",
+   "x": 720,
+   "y": 300,
+   "role": "core",
+   "dpid": 2
+  },
+  {
+   "id": "r3",
+   "type": "router",
+   "label": "R3",
+   "x": 500,
+   "y": 480,
+   "role": "core",
+   "dpid": 3
+  },
+  {
+   "id": "r4",
+   "type": "router",
+   "label": "R4",
+   "x": 280,
+   "y": 300,
+   "role": "core",
+   "dpid": 4
+  },
+  {
+   "id": "pc1",
+   "type": "pc",
+   "label": "PC1",
+   "x": 280,
+   "y": 120,
+   "ip": "10.0.0.1",
+   "mac": "00:00:0a:00:00:01"
+  },
+  {
+   "id": "pc2",
+   "type": "pc",
+   "label": "PC2",
+   "x": 720,
+   "y": 480,
+   "ip": "10.0.0.2",
+   "mac": "00:00:0a:00:00:02"
+  },
+  {
+   "id": "srv1",
+   "type": "server",
+   "label": "Server",
+   "x": 880,
+   "y": 300,
+   "ip": "10.0.0.100",
+   "mac": "00:00:0a:00:00:64"
+  }
+ ],
+ "links": [
+  {
+   "a": "r1",
+   "b": "r2",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "r2",
+   "b": "r3",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "r3",
+   "b": "r4",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "r4",
+   "b": "r1",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "pc1",
+   "b": "r1",
+   "bw": 100,
+   "delay": "0ms"
+  },
+  {
+   "a": "pc2",
+   "b": "r3",
+   "bw": 100,
+   "delay": "0ms"
+  },
+  {
+   "a": "srv1",
+   "b": "r2",
+   "bw": 100,
+   "delay": "0ms"
+  }
+ ]
+}

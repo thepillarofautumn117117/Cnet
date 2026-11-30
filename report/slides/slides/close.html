@@ -1,0 +1,20 @@
+<section id="close" data-transition="fade">
+<p class="eyebrow">CONCLUSION</p>
+<h2 class="title">The controller routes, balances and heals</h2>
+<div class="row" style="gap:48px">
+<div class="vsteps grow in">
+<div class="vstep"><x-icon name="CheckCircle" class="ic"></x-icon><p class="txt">Finds all 11 switches, 29 links and 10 hosts on its own.</p></div>
+<div class="vstep"><x-icon name="CheckCircle" class="ic"></x-icon><p class="txt">Load-aware routing: 42% more bulk throughput and 6× faster ping.</p></div>
+<div class="vstep"><x-icon name="CheckCircle" class="ic"></x-icon><p class="txt">Ping as fast as on an idle network, beside a full bulk transfer.</p></div>
+<div class="vstep"><x-icon name="CheckCircle" class="ic"></x-icon><p class="txt">Link failures repaired in 20–30 ms, make-before-break.</p></div>
+<div class="vstep"><x-icon name="CheckCircle" class="ic"></x-icon><p class="txt">85 automated checks pass, no root needed.</p></div>
+</div>
+<div class="card accent in2" style="width:600px;flex:none">
+<h3>Run it yourself</h3>
+<p class="body">./run_controller.sh<br>sudo python3 topology/lab.py<br>open 127.0.0.1:8080</p>
+<p class="body">Next: fast-failover groups, classing flows by size, larger topologies.</p>
+</div>
+</div>
+<div class="foot"><p class="ft">Software-Defined Campus Network</p><p class="pg"></p></div>
+<aside>To sum up: we built an emulated campus with redundant paths and wrote our own SDN controller for it. It discovers the topology by itself, places every flow with a per-class load-aware policy, installs rules egress-first, and repairs link failures in 20 to 30 milliseconds with make-before-break. Compared with shortest-path routing it gave 42% more bulk throughput, six times faster pings under load, and kept interactive traffic as fast as on an idle network. Limits: it is one IP subnet and one controller instance. Next we would add OpenFlow fast-failover groups so switches can recover without the controller, classify flows by size instead of port number, and test larger topologies. Thank you, we are happy to take questions.</aside>
+</section>

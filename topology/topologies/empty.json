@@ -1,0 +1,15 @@
+{
+ "name": "Empty",
+ "nodes": [
+  {
+   "id": "s1",
+   "type": "switch",
+   "label": "Switch 1",
+   "x": 500,
+   "y": 300,
+   "role": "access",
+   "dpid": 1
+  }
+ ],
+ "links": []
+}

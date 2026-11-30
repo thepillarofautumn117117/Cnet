@@ -1,0 +1,13 @@
+<section id="discover" data-transition="fade">
+<p class="eyebrow">TOPOLOGY DISCOVERY</p>
+<h2 class="title">The controller learns the campus map by itself</h2>
+<div class="cards">
+<div class="card in"><p class="badge">1</p><h3>Switch hello</h3><p class="body">Each switch connects and gets its default rules: unknown packets go to the controller.</p></div>
+<div class="card in2"><p class="badge">2</p><h3>LLDP probes</h3><p class="body">A probe goes out of every port; where it arrives reveals each link.</p></div>
+<div class="card in3"><p class="badge">3</p><h3>Host learning</h3><p class="body">ARP or IP from a host-facing port shows where each host lives.</p></div>
+<div class="card in4"><p class="badge">4</p><h3>Port-Status</h3><p class="body">A port going down is reported at once, so the map is never stale.</p></div>
+</div>
+<div class="strip in4" style="margin-top:40px"><x-icon name="Lock" class="ic"></x-icon><p class="body"><b>No broadcast storms:</b> the controller answers ARP itself, and floods unknown traffic only out of host ports, never between switches.</p></div>
+<div class="foot"><p class="ft">Software-Defined Campus Network</p><p class="pg"></p></div>
+<aside>Nobody types the topology into the controller. When a switch connects, the controller installs a table-miss rule that sends unknown packets to it. It then sends LLDP probes out of every switch port; a probe that comes back in on another switch tells it exactly which two ports are wired together. Hosts are learned from their first ARP or IP packet on a port that is not a switch-to-switch link. Port-Status messages report a dead port immediately, which is what makes fast failover possible. Because the campus has loops, blind flooding would create a broadcast storm, so the controller answers ARP requests itself and only floods out of host-facing ports.</aside>
+</section>

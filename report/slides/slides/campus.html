@@ -1,0 +1,16 @@
+<section id="campus" class="tone2" data-transition="fade">
+<p class="eyebrow">THE NETWORK</p>
+<h2 class="title">A three-tier campus, two uplinks per building</h2>
+<div class="row">
+<img class="shot in" src="/_blob/35d3103276fc43215970fef05ace64f2" alt="The campus in the dashboard’s Build mode: SDN controller on top, data centre with web and bulk servers, two core switches, four distribution switches, four buildings with two PCs each" style="width:984px;height:615px">
+<div class="col grow in2" style="gap:20px">
+<div class="tier"><p class="tn">Core</p><p class="td">c1, c2 · joined by a 100 Mbps link</p></div>
+<div class="tier"><p class="tn">Distribution</p><p class="td">d1–d4 · 50 Mbps to each core</p></div>
+<div class="tier"><p class="tn">Access (buildings)</p><p class="td">Library, CS Dept, Admin, Hostel · two 20 Mbps uplinks each</p></div>
+<div class="tier"><p class="tn">Data centre</p><p class="td">dc · web and bulk servers, 50 Mbps to each core</p></div>
+<p class="note">8 PCs, two per building, all in 10.0.0.0/24.</p>
+</div>
+</div>
+<div class="foot"><p class="ft">Software-Defined Campus Network</p><p class="pg"></p></div>
+<aside>This is the classic three-tier campus design. Each building switch has two uplinks to different distribution switches, and every distribution switch connects to both cores, so there are always several ways from a building to the data centre. The building uplinks are the slowest links, 20 Mbps, so that is where congestion happens in our experiments. The screenshot is the dashboard’s Build mode, where the same topology can be edited and redeployed.</aside>
+</section>

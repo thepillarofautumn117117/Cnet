@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  body { margin: 0; width: 1600px; height: 900px; background: #fff; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #1d2433; }
+  .wrap { position: relative; width: 1600px; height: 900px; }
+  .box { position: absolute; border-radius: 16px; padding: 18px 22px; box-sizing: border-box; }
+  .t { font-weight: 700; font-size: 26px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .s { font-size: 18px; color: #5b6475; line-height: 1.4; }
+  .tag { font-size: 15px; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-left: auto; }
+  .mod { position: absolute; background: #fff; border: 1.5px solid #d9cdf6; border-radius: 12px; padding: 10px 14px; box-sizing: border-box; }
+  .mod b { display: block; font-size: 18px; font-family: ui-monospace, Menlo, Consolas, monospace; color: #5a2bb8; }
+  .mod span { font-size: 15.5px; color: #4b5363; line-height: 1.35; display: block; margin-top: 3px; }
+  svg { position: absolute; left: 0; top: 0; }
+  .lbl { font-size: 17px; font-weight: 600; fill: #3b4352; }
+  .lbl2 { font-size: 15px; fill: #6b7385; }
+</style></head><body><div class="wrap">
+<svg width="1600" height="900">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6b7385"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#7a3fe0"/></marker></defs>
+  <!-- browser <-> controller -->
+  <line x1="560" y1="170" x2="560" y2="248" stroke="#6b7385" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="578" y="205" class="lbl">HTTP REST  /api/*</text><text x="578" y="227" class="lbl2">port 8080 · polled every second</text>
+  <!-- controller <-> switches -->
+  <line x1="560" y1="622" x2="560" y2="700" stroke="#7a3fe0" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round" marker-start="url(#p)" marker-end="url(#p)"/>
+  <text x="578" y="655" class="lbl" fill="#7a3fe0">OpenFlow 1.3</text><text x="578" y="677" class="lbl2">TCP 6653 · Packet-In, Flow-Mod, Packet-Out, Port-Status, stats</text>
+  <!-- controller -> lab -->
+  <path d="M1080 430 L1215 430" stroke="#6b7385" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <text x="1090" y="412" class="lbl">/api/lab/*</text><text x="1090" y="458" class="lbl2">forwarded to</text><text x="1090" y="478" class="lbl2">127.0.0.1:8081</text>
+  <!-- lab -> mininet -->
+  <path d="M1380 545 L1380 760 L1110 760" stroke="#6b7385" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <text x="1130" y="795" class="lbl">builds the network, fails links,</text><text x="1130" y="818" class="lbl">runs ping / iperf3</text>
+</svg>
+
+<div class="box" style="left:40px; top:30px; width:1040px; height:140px; background:#eef5ff; border:2px solid #b9d3f5;">
+  <div class="t">Web dashboard <span class="s">(browser)</span><span class="tag" style="background:#2a78d6;color:#fff">dashboard/</span></div>
+  <div class="s">Packet Tracer-style canvas: controller, devices, port lights, animated OpenFlow envelopes · Realtime / Simulation
+  event list · device windows (ports, flow table, CLI, Command Prompt) · Build mode topology editor</div>
+</div>
+
+<div class="box" style="left:40px; top:250px; width:1040px; height:372px; background:#f6f1fe; border:2px solid #cdb8f3;">
+  <div class="t" style="color:#5a2bb8">SDN controller <span class="s">(os-ken / Ryu API, runs as the user)</span><span class="tag" style="background:#7a3fe0;color:#fff">controller/ · our code</span></div>
+  <div class="mod" style="left:22px; top:62px; width:490px; height:162px;"><b>campus_router.py</b>
+    <span>event handlers: switch hello, LLDP link discovery, host learning, proxy ARP, new flows (Packet-In), Port-Status failover, flow install egress → ingress, make-before-break</span></div>
+  <div class="mod" style="left:528px; top:62px; width:490px; height:78px;"><b>policies.py</b><span>classifier · baseline shortest path · load-aware (least-cost or widest)</span></div>
+  <div class="mod" style="left:528px; top:148px; width:490px; height:76px;"><b>topo_graph.py</b><span>networkx graph: switches, ports, link state, capacity, load</span></div>
+  <div class="mod" style="left:22px; top:236px; width:322px; height:116px;"><b>monitor.py</b><span>port + flow stats every 1 s → link utilisation, per-flow rates (EWMA)</span></div>
+  <div class="mod" style="left:356px; top:236px; width:322px; height:116px;"><b>oflog.py</b><span>log of every OpenFlow message, with cause and decision</span></div>
+  <div class="mod" style="left:690px; top:236px; width:328px; height:116px;"><b>rest_api.py</b><span>REST API, serves the dashboard, request guards</span></div>
+</div>
+
+<div class="box" style="left:1215px; top:330px; width:345px; height:215px; background:#fff7e8; border:2px solid #f1d39a;">
+  <div class="t">Lab agent <span class="tag" style="background:#e09b00;color:#fff">root</span></div>
+  <div class="s"><code style="font-size:17px">topology/lab.py</code><br>runs Mininet; only executes actions from a validated topology document</div>
+</div>
+
+<div class="box" style="left:40px; top:700px; width:1070px; height:170px; background:#eaf7f1; border:2px solid #b8e2cf;">
+  <div class="t" style="color:#0b6b4c">Emulated campus network <span class="s">(Mininet + Open vSwitch, data plane)</span></div>
+  <div class="s">11 OpenFlow switches (core c1, c2 · distribution d1–d4 · access a1–a4 · data centre dc) · 8 PCs + 2 servers ·
+  29 links with bandwidth limits (100 / 50 / 20 Mbps) and delays (1–2 ms) · switches have no routing logic of their own:
+  every forwarding rule comes from the controller</div>
+</div>
+</div></body></html>

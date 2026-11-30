@@ -1,0 +1,15 @@
+<section id="newflow" class="tone2" data-transition="fade">
+<p class="eyebrow">ROUTING A NEW FLOW</p>
+<h2 class="title">A new flow, from first packet to fast path</h2>
+<div class="row">
+<img class="shot in" src="/_blob/1c93d19b1196cf49ae13e6062d6ad8c1" alt="Sequence diagram: H1 pings srv_web; a1 sends a Packet-In, the controller decides the path a1, d2, c2, dc, sends Flow-Mods to dc, c2, d2 and a1, then a Packet-Out; later packets follow the rules" style="width:1100px;height:619px">
+<div class="col grow in2" style="gap:24px">
+<div class="msg"><p class="chip pin">Packet-In</p><p class="lead">No rule matches, so the switch asks the controller.</p></div>
+<div class="msg"><p class="chip dec">Path decision</p><p class="lead">The controller classifies the flow and picks a path.</p></div>
+<div class="msg"><p class="chip mod">Flow-Mod</p><p class="lead">One rule per switch, written egress first.</p></div>
+<div class="msg"><p class="chip out">Packet-Out</p><p class="lead">The held packet goes out; later packets skip the controller.</p></div>
+</div>
+</div>
+<div class="foot"><p class="ft">Software-Defined Campus Network</p><p class="pg"></p></div>
+<aside>Follow H1 pinging the web server. The first packet reaches switch a1, which has no matching rule, so a1 sends it to the controller in a Packet-In. The controller classifies it, here as interactive because it is ICMP, and picks a path. It then sends one Flow-Mod per switch, starting at the data centre end and working back to a1, so no switch ever receives the packet before its rule exists. Finally a Packet-Out releases the held packet. From then on every packet of this flow is forwarded by the switches alone. Rules expire after 10 seconds without traffic.</aside>
+</section>

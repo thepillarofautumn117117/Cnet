@@ -1,0 +1,370 @@
+{
+ "name": "Campus",
+ "nodes": [
+  {
+   "id": "dc",
+   "type": "switch",
+   "label": "Data Centre",
+   "x": 500,
+   "y": 60,
+   "role": "datacenter",
+   "dpid": 31
+  },
+  {
+   "id": "c1",
+   "type": "router",
+   "label": "Core 1",
+   "x": 330,
+   "y": 170,
+   "role": "core",
+   "dpid": 1
+  },
+  {
+   "id": "c2",
+   "type": "router",
+   "label": "Core 2",
+   "x": 670,
+   "y": 170,
+   "role": "core",
+   "dpid": 2
+  },
+  {
+   "id": "d1",
+   "type": "router",
+   "label": "Dist 1",
+   "x": 170,
+   "y": 300,
+   "role": "distribution",
+   "dpid": 11
+  },
+  {
+   "id": "d2",
+   "type": "router",
+   "label": "Dist 2",
+   "x": 390,
+   "y": 300,
+   "role": "distribution",
+   "dpid": 12
+  },
+  {
+   "id": "d3",
+   "type": "router",
+   "label": "Dist 3",
+   "x": 610,
+   "y": 300,
+   "role": "distribution",
+   "dpid": 13
+  },
+  {
+   "id": "d4",
+   "type": "router",
+   "label": "Dist 4",
+   "x": 830,
+   "y": 300,
+   "role": "distribution",
+   "dpid": 14
+  },
+  {
+   "id": "a1",
+   "type": "switch",
+   "label": "Library",
+   "x": 170,
+   "y": 430,
+   "role": "access",
+   "dpid": 21
+  },
+  {
+   "id": "a2",
+   "type": "switch",
+   "label": "CS Dept",
+   "x": 390,
+   "y": 430,
+   "role": "access",
+   "dpid": 22
+  },
+  {
+   "id": "a3",
+   "type": "switch",
+   "label": "Admin",
+   "x": 610,
+   "y": 430,
+   "role": "access",
+   "dpid": 23
+  },
+  {
+   "id": "a4",
+   "type": "switch",
+   "label": "Hostel",
+   "x": 830,
+   "y": 430,
+   "role": "access",
+   "dpid": 24
+  },
+  {
+   "id": "h1",
+   "type": "pc",
+   "label": "H1",
+   "x": 142,
+   "y": 525,
+   "ip": "10.0.0.1",
+   "mac": "00:00:00:00:00:01"
+  },
+  {
+   "id": "h2",
+   "type": "pc",
+   "label": "H2",
+   "x": 198,
+   "y": 525,
+   "ip": "10.0.0.2",
+   "mac": "00:00:00:00:00:02"
+  },
+  {
+   "id": "h3",
+   "type": "pc",
+   "label": "H3",
+   "x": 362,
+   "y": 525,
+   "ip": "10.0.0.3",
+   "mac": "00:00:00:00:00:03"
+  },
+  {
+   "id": "h4",
+   "type": "pc",
+   "label": "H4",
+   "x": 418,
+   "y": 525,
+   "ip": "10.0.0.4",
+   "mac": "00:00:00:00:00:04"
+  },
+  {
+   "id": "h5",
+   "type": "pc",
+   "label": "H5",
+   "x": 582,
+   "y": 525,
+   "ip": "10.0.0.5",
+   "mac": "00:00:00:00:00:05"
+  },
+  {
+   "id": "h6",
+   "type": "pc",
+   "label": "H6",
+   "x": 638,
+   "y": 525,
+   "ip": "10.0.0.6",
+   "mac": "00:00:00:00:00:06"
+  },
+  {
+   "id": "h7",
+   "type": "pc",
+   "label": "H7",
+   "x": 802,
+   "y": 525,
+   "ip": "10.0.0.7",
+   "mac": "00:00:00:00:00:07"
+  },
+  {
+   "id": "h8",
+   "type": "pc",
+   "label": "H8",
+   "x": 858,
+   "y": 525,
+   "ip": "10.0.0.8",
+   "mac": "00:00:00:00:00:08"
+  },
+  {
+   "id": "srv_web",
+   "type": "server",
+   "label": "Web server",
+   "x": 350,
+   "y": 60,
+   "ip": "10.0.0.101",
+   "mac": "00:00:00:00:01:01"
+  },
+  {
+   "id": "srv_bulk",
+   "type": "server",
+   "label": "Bulk server",
+   "x": 650,
+   "y": 60,
+   "ip": "10.0.0.102",
+   "mac": "00:00:00:00:01:02"
+  }
+ ],
+ "links": [
+  {
+   "a": "c1",
+   "b": "c2",
+   "bw": 100.0,
+   "delay": "1ms"
+  },
+  {
+   "a": "dc",
+   "b": "c1",
+   "bw": 50.0,
+   "delay": "1ms"
+  },
+  {
+   "a": "dc",
+   "b": "c2",
+   "bw": 50.0,
+   "delay": "1ms"
+  },
+  {
+   "a": "d1",
+   "b": "c1",
+   "bw": 50.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "d1",
+   "b": "c2",
+   "bw": 50.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "d2",
+   "b": "c1",
+   "bw": 50.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "d2",
+   "b": "c2",
+   "bw": 50.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "d3",
+   "b": "c1",
+   "bw": 50.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "d3",
+   "b": "c2",
+   "bw": 50.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "d4",
+   "b": "c1",
+   "bw": 50.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "d4",
+   "b": "c2",
+   "bw": 50.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "a1",
+   "b": "d1",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "a1",
+   "b": "d2",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "a2",
+   "b": "d2",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "a2",
+   "b": "d3",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "a3",
+   "b": "d3",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "a3",
+   "b": "d4",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "a4",
+   "b": "d4",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "a4",
+   "b": "d1",
+   "bw": 20.0,
+   "delay": "2ms"
+  },
+  {
+   "a": "h1",
+   "b": "a1",
+   "bw": 100.0,
+   "delay": "0ms"
+  },
+  {
+   "a": "h2",
+   "b": "a1",
+   "bw": 100.0,
+   "delay": "0ms"
+  },
+  {
+   "a": "h3",
+   "b": "a2",
+   "bw": 100.0,
+   "delay": "0ms"
+  },
+  {
+   "a": "h4",
+   "b": "a2",
+   "bw": 100.0,
+   "delay": "0ms"
+  },
+  {
+   "a": "h5",
+   "b": "a3",
+   "bw": 100.0,
+   "delay": "0ms"
+  },
+  {
+   "a": "h6",
+   "b": "a3",
+   "bw": 100.0,
+   "delay": "0ms"
+  },
+  {
+   "a": "h7",
+   "b": "a4",
+   "bw": 100.0,
+   "delay": "0ms"
+  },
+  {
+   "a": "h8",
+   "b": "a4",
+   "bw": 100.0,
+   "delay": "0ms"
+  },
+  {
+   "a": "srv_web",
+   "b": "dc",
+   "bw": 100.0,
+   "delay": "0ms"
+  },
+  {
+   "a": "srv_bulk",
+   "b": "dc",
+   "bw": 100.0,
+   "delay": "0ms"
+  }
+ ]
+}

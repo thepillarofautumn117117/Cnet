@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  body { margin: 0; width: 1600px; height: 900px; background: #fff; font-family: "Inter", "Segoe UI", Arial, sans-serif; }
+  .h { font-size: 22px; font-weight: 700; fill: #1d2433; text-anchor: middle; }
+  .hs { font-size: 15px; fill: #6b7385; text-anchor: middle; }
+  .m { font-size: 18px; font-weight: 650; }
+  .d { font-size: 15.5px; fill: #4b5363; }
+  .n { font-size: 15px; font-weight: 700; fill: #fff; text-anchor: middle; }
+</style></head><body>
+<svg width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+  </defs>
+  <!-- lifelines: x positions -->
+  <g stroke="#d4d9e1" stroke-width="2" stroke-dasharray="6 6">
+    <line x1="120" y1="100" x2="120" y2="870"/><line x1="320" y1="100" x2="320" y2="870"/>
+    <line x1="520" y1="100" x2="520" y2="870"/><line x1="720" y1="100" x2="720" y2="870"/>
+    <line x1="920" y1="100" x2="920" y2="870"/><line x1="1120" y1="100" x2="1120" y2="870"/>
+  </g>
+  <rect x="1380" y="100" width="40" height="770" fill="#f1eafd"/>
+  <line x1="1400" y1="100" x2="1400" y2="870" stroke="#cdb8f3" stroke-width="2"/>
+  <g>
+    <rect x="50" y="30" width="140" height="58" rx="10" fill="#eef5ff" stroke="#b9d3f5"/><text x="120" y="58" class="h">H1</text><text x="120" y="78" class="hs">10.0.0.1</text>
+    <rect x="250" y="30" width="140" height="58" rx="10" fill="#e5f5ee" stroke="#b8e2cf"/><text x="320" y="58" class="h">a1</text><text x="320" y="78" class="hs">Library (access)</text>
+    <rect x="450" y="30" width="140" height="58" rx="10" fill="#eef5ff" stroke="#b9d3f5"/><text x="520" y="58" class="h">d2</text><text x="520" y="78" class="hs">distribution</text>
+    <rect x="650" y="30" width="140" height="58" rx="10" fill="#eef5ff" stroke="#b9d3f5"/><text x="720" y="58" class="h">c2</text><text x="720" y="78" class="hs">core</text>
+    <rect x="850" y="30" width="140" height="58" rx="10" fill="#e5f5ee" stroke="#b8e2cf"/><text x="920" y="58" class="h">dc</text><text x="920" y="78" class="hs">data centre</text>
+    <rect x="1050" y="30" width="140" height="58" rx="10" fill="#eef5ff" stroke="#b9d3f5"/><text x="1120" y="58" class="h">srv_web</text><text x="1120" y="78" class="hs">10.0.0.101</text>
+    <rect x="1300" y="30" width="200" height="58" rx="10" fill="#7a3fe0"/><text x="1400" y="58" class="h" fill="#fff" style="fill:#fff">Controller</text><text x="1400" y="78" class="hs" style="fill:#e7dcfb">campus_router.py</text>
+  </g>
+
+  <!-- 1 first packet -->
+  <line x1="120" y1="135" x2="314" y2="135" stroke="#2a78d6" stroke-width="3" marker-end="url(#k)"/>
+  <text x="135" y="125" class="m" fill="#2a78d6">ICMP echo request</text>
+  <circle cx="60" cy="135" r="15" fill="#2a78d6"/><text x="60" y="140" class="n">1</text>
+  <!-- 2 packet-in -->
+  <line x1="320" y1="200" x2="1394" y2="200" stroke="#e09b00" stroke-width="3.5" marker-end="url(#k)"/>
+  <text x="340" y="190" class="m" fill="#b37a00">Packet-In</text><text x="440" y="190" class="d">"no rule matches this packet (table-miss), what do I do?"</text>
+  <circle cx="60" cy="200" r="15" fill="#e09b00"/><text x="60" y="205" class="n">2</text>
+  <!-- 3 decision -->
+  <rect x="1250" y="235" width="300" height="88" rx="10" fill="#fff" stroke="#7a3fe0" stroke-width="2"/>
+  <text x="1266" y="262" class="m" fill="#5a2bb8">Path decision</text>
+  <text x="1266" y="286" class="d">classify: interactive (ICMP)</text>
+  <text x="1266" y="308" class="d">load-aware → a1 → d2 → c2 → dc</text>
+  <circle cx="60" cy="279" r="15" fill="#7a3fe0"/><text x="60" y="284" class="n">3</text>
+  <!-- 4 flow mods egress first -->
+  <line x1="1400" y1="365" x2="926" y2="365" stroke="#7a3fe0" stroke-width="3" marker-end="url(#k)"/>
+  <line x1="1400" y1="420" x2="726" y2="420" stroke="#7a3fe0" stroke-width="3" marker-end="url(#k)"/>
+  <line x1="1400" y1="475" x2="526" y2="475" stroke="#7a3fe0" stroke-width="3" marker-end="url(#k)"/>
+  <line x1="1400" y1="530" x2="326" y2="530" stroke="#7a3fe0" stroke-width="3" marker-end="url(#k)"/>
+  <text x="1000" y="355" class="m" fill="#5a2bb8">Flow-Mod → dc</text><text x="1150" y="355" class="d">out eth3 → srv_web</text>
+  <text x="800" y="410" class="m" fill="#5a2bb8">Flow-Mod → c2</text><text x="950" y="410" class="d">out eth2 → dc</text>
+  <text x="600" y="465" class="m" fill="#5a2bb8">Flow-Mod → d2</text><text x="750" y="465" class="d">out eth2 → c2</text>
+  <text x="400" y="520" class="m" fill="#5a2bb8">Flow-Mod → a1</text><text x="550" y="520" class="d">out eth2 → d2</text>
+  <circle cx="60" cy="447" r="15" fill="#7a3fe0"/><text x="60" y="452" class="n">4</text>
+  <text x="86" y="420" class="d" style="font-weight:600;fill:#5a2bb8">egress</text><text x="86" y="440" class="d" style="font-weight:600;fill:#5a2bb8">first</text>
+  <text x="86" y="475" class="d">no switch</text><text x="86" y="495" class="d">without its</text><text x="86" y="515" class="d">rule yet</text>
+  <!-- 5 packet-out -->
+  <line x1="1400" y1="590" x2="326" y2="590" stroke="#0e9f8e" stroke-width="3.5" marker-end="url(#k)"/>
+  <text x="400" y="580" class="m" fill="#0b7d70">Packet-Out → a1</text><text x="555" y="580" class="d">"send the held packet out of eth2"</text>
+  <circle cx="60" cy="590" r="15" fill="#0e9f8e"/><text x="60" y="595" class="n">5</text>
+  <!-- 6 forwarding -->
+  <path d="M320 650 L514 650" stroke="#2a78d6" stroke-width="3" marker-end="url(#k)"/>
+  <path d="M520 665 L714 665" stroke="#2a78d6" stroke-width="3" marker-end="url(#k)"/>
+  <path d="M720 680 L914 680" stroke="#2a78d6" stroke-width="3" marker-end="url(#k)"/>
+  <path d="M920 695 L1114 695" stroke="#2a78d6" stroke-width="3" marker-end="url(#k)"/>
+  <circle cx="60" cy="672" r="15" fill="#2a78d6"/><text x="60" y="677" class="n">6</text>
+  <text x="330" y="725" class="d">the packet follows the new rules hop by hop</text>
+  <!-- 7 later packets -->
+  <path d="M120 790 L1114 790" stroke="#2a78d6" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#k)"/>
+  <circle cx="60" cy="790" r="15" fill="#2a78d6"/><text x="60" y="795" class="n">7</text>
+  <text x="140" y="780" class="m" fill="#2a78d6">every later packet of this flow</text>
+  <text x="140" y="820" class="d">matches the rules in each switch and never reaches the controller ·
+  rules expire after 10 s idle (Flow-Removed)</text>
+  <text x="1260" y="845" class="d" style="font-style:italic">the reply srv_web → H1 is a</text>
+  <text x="1260" y="865" class="d" style="font-style:italic">separate flow, set up at dc</text>
+</svg></body></html>

@@ -1,0 +1,15 @@
+<section id="arch" class="tone2" data-transition="fade">
+<p class="eyebrow">DESIGN</p>
+<h2 class="title">Three layers, with the controller in the middle</h2>
+<div class="row">
+<img class="shot in" src="/_blob/9500bd46dabd0459b9d88c30c8ef6e9d" alt="Architecture: the web dashboard talks to the SDN controller over REST; the controller talks OpenFlow 1.3 to the emulated campus network; a lab agent running as root builds Mininet" style="width:1100px;height:619px">
+<div class="vsteps grow in2">
+<div class="vstep"><p class="badge">1</p><p class="txt">Switches have no routing logic: every rule comes from the controller.</p></div>
+<div class="vstep"><p class="badge">2</p><p class="txt">They talk to it with OpenFlow 1.3 on TCP port 6653.</p></div>
+<div class="vstep"><p class="badge">3</p><p class="txt">The dashboard reads the same state through a REST API.</p></div>
+<div class="vstep"><p class="badge">4</p><p class="txt">A small root-only lab agent builds Mininet and runs the tests.</p></div>
+</div>
+</div>
+<div class="foot"><p class="ft">Software-Defined Campus Network</p><p class="pg"></p></div>
+<aside>Bottom layer: the emulated campus, Mininet plus Open vSwitch. The switches are empty at start and know nothing about routing. Middle layer: our controller, split into modules: campus_router.py handles events and installs rules, topo_graph.py keeps the network map in networkx, policies.py chooses paths, monitor.py polls traffic counters every second, oflog.py records every OpenFlow message, and rest_api.py serves the dashboard. Top layer: the dashboard in the browser. The lab agent is the only part that runs as root, and it only accepts actions from a validated topology document.</aside>
+</section>

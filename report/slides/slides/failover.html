@@ -1,0 +1,16 @@
+<section id="failover" class="tone2" data-transition="fade">
+<p class="eyebrow">LINK FAILURE</p>
+<h2 class="title">Failover: new path first, old path last</h2>
+<div class="row">
+<img class="shot in" src="/_blob/890a31e45b85fd55713524ab640f4ce3" alt="Dashboard after the link a1 to d1 failed: the link shows a red cross, the bulk flow now runs a1, d2, c1, dc, and the event list says two flows were rerouted" style="width:984px;height:615px">
+<div class="vsteps grow in2" style="gap:22px">
+<div class="vstep"><p class="badge">1</p><p class="txt">The switch sends Port-Status: link down.</p></div>
+<div class="vstep"><p class="badge">2</p><p class="txt">Find every flow whose path used that link.</p></div>
+<div class="vstep"><p class="badge">3</p><p class="txt">Compute a new path with the current policy.</p></div>
+<div class="vstep"><p class="badge">4</p><p class="txt">Install the new path, egress first.</p></div>
+<div class="vstep"><p class="badge">5</p><p class="txt">After a 2 s drain, delete the old rules by cookie.</p></div>
+</div>
+</div>
+<div class="foot"><p class="ft">Software-Defined Campus Network</p><p class="pg"></p></div>
+<aside>Here we cut the link between the Library switch a1 and d1 while a bulk transfer is running. The switch reports the dead port at once with a Port-Status message; we do not wait for LLDP to time out. The controller finds every flow that used the link, computes a new path for each with the current policy, and installs it from the far end first. Only after a two-second drain does it delete the old rules, which it can find by cookie because every flow has its own. This is make-before-break: there is never a moment when a flow has no path. In the screenshot two flows were rerouted in 5.6 ms of controller time.</aside>
+</section>
